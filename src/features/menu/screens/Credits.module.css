@@ -6,6 +6,7 @@
   display: flex;
   width: var(--w);
   isolation: isolate;
+  user-select: none;
 }
 
 .roll::before {
@@ -89,6 +90,7 @@
 }
 
 .crowd img {
+  pointer-events: none;
   height: 86%;
   margin: 0 -34px;
 }
