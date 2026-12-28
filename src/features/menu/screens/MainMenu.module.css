@@ -82,6 +82,19 @@
   color: var(--soft);
 }
 
+.credits {
+  position: absolute;
+  bottom: 48px;
+  left: calc(var(--x) + 56px);
+  height: 56px;
+  color: rgb(243 238 230 / 0.75);
+  font-size: 24px;
+}
+
+.credits:hover {
+  color: var(--amber);
+}
+
 .aside {
   --soft: rgb(243 238 230 / 0.75);
   position: absolute;

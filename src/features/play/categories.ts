@@ -1,7 +1,6 @@
 import { Bot, GraduationCap, Map, Swords, Users } from 'lucide-react'
 import type { Icon } from '../../components/ui/icon'
 import { friends, liveStats } from '../../data/mock'
-import { saves } from '../../data/saves'
 import type { Mode } from '../../data/types'
 
 export interface PlayCategory {
@@ -51,13 +50,7 @@ export const categories: PlayCategory[] = [
     id: 'campaign',
     label: 'Campaign',
     icon: Map,
-    modes: [
-      { id: 'radio-tower', to: 'mission/sp_radio_tower', eyebrow: 'In progress · 2 of 3', title: 'Radio Tower', summary: 'Rebuild the tower and warn White Forest.' },
-      { id: 'abandoned', to: 'mission/sp_abandoned', eyebrow: 'Mission', title: 'Abandoned', summary: 'Destroy the headcrab launchers in a ruined forest.' },
-      { id: 'valley', to: 'mission/sp_valley', eyebrow: 'Mission', title: 'Valley', summary: 'Get the refugees to safety.' },
-      { id: 'waste', to: 'mission/sp_waste', eyebrow: 'Mission', title: 'Waste', summary: 'Free the labour camp and rescue Dr. Hilbert.' },
-      { id: 'saves', to: 'saves', eyebrow: `${saves.length} saved`, title: 'Saved games', summary: 'Pick up where you left off.' },
-    ],
+    modes: [],
   },
   {
     id: 'training',

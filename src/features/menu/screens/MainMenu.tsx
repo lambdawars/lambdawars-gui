@@ -36,6 +36,9 @@ export function MainMenu() {
         ))}
         <Quit />
       </nav>
+      <button type="button" className={s.credits} onClick={open('credits')}>
+        Credits
+      </button>
       <aside className={s.aside}>
         <header>
           <h2>Latest news</h2>
