@@ -2,7 +2,8 @@ import { useEffect, type RefObject } from 'react'
 import { usePageActive } from '../../hooks/usePageActive'
 
 const SPEED = 55
-const REST = 3000
+const START = 300
+const REST = 1500
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const touches = ['wheel', 'touchmove', 'pointerdown', 'keydown'] as const
 
@@ -23,17 +24,18 @@ export function useRoll(box: RefObject<HTMLElement | null>, on: boolean) {
       el.scrollTop = at
       if (at < end) frame = requestAnimationFrame(roll)
     }
-    const rest = () => {
+    const wait = (ms: number) => {
       cancelAnimationFrame(frame)
       clearTimeout(timer)
       timer = setTimeout(() => {
         at = el.scrollTop
         last = undefined
         frame = requestAnimationFrame(roll)
-      }, REST)
+      }, ms)
     }
+    const rest = () => wait(REST)
     const onScroll = () => Math.abs(el.scrollTop - at) > 2 && rest()
-    rest()
+    wait(START)
     touches.forEach(t => el.addEventListener(t, rest, { passive: true }))
     el.addEventListener('scroll', onScroll)
     return () => {
