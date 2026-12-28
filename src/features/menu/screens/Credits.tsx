@@ -11,7 +11,7 @@ export function Credits() {
     <>
       <Head title="Credits" parent="home" />
       <section className={s.roll}>
-        <Scroll>
+        <Scroll rolls>
           <div className={s.title}>
             <Mark size={150} />
             <h2>Lambda Wars</h2>

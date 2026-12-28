@@ -39,7 +39,7 @@ Music and UI sounds start on the first input (autoplay policy); volumes come fro
 
 ## Energy
 
-- Animations end on their own; only the ready `Pulse` loops, also while the window is unfocused. `data-idle` (`useIdle`: unfocused, or a minute without input) pauses nothing on the menu's screens.
+- Animations end on their own; only the ready `Pulse` loops, also while the window is unfocused. The credits roll (`useRoll`) stops at the end and while the window is unfocused. `data-idle` (`useIdle`: unfocused, or a minute without input) pauses nothing on the menu's screens.
 - No `backdrop-filter`; no infinite animations of paint properties (shadows, filters).
 - The background video (`src/assets/video/menu.webm`, from the game's `media/BGFX_01.bik` and `BGFX_02.bik`) pauses while the window is unfocused and during loading and play, and never plays with reduced motion.
 - The pointer changes colours and borders, links related things (a player and their map spot), and slowly moves the picture it is on; no parallax.
