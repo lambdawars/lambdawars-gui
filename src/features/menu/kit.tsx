@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom'
 import mark from '../../assets/mark.png'
 import { cx } from '../../lib/cx'
 import { Stage } from './stage'
+import { useRoll } from './useRoll'
 import s from './kit.module.css'
 
 /** A picture, because Chrome draws small vector shapes with visible stairs. */
@@ -12,8 +13,9 @@ export function Mark({ size }: { size: number }) {
 }
 
 /** Softens whichever edge has more to scroll to. `latest` keeps the last line in view, as in a chat. */
-export function Scroll({ className, latest, children }: { className?: string; latest?: boolean; children: ReactNode }) {
+export function Scroll({ className, latest, rolls = false, children }: { className?: string; latest?: boolean; rolls?: boolean; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
+  useRoll(box, rolls)
   const mark = () => {
     const el = box.current!
     const room = el.scrollHeight - el.clientHeight
