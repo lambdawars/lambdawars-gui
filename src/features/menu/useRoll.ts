@@ -3,11 +3,12 @@ import { usePageActive } from '../../hooks/usePageActive'
 
 const SPEED = 55
 const FAST = 600
-/** Milliseconds a click stays fast. */
-const CLICK = 250
-/** Milliseconds to get up to speed when pressed, and to settle otherwise. */
+/** Milliseconds to get up to speed when pressed, and to settle after a click or a hold. */
 const KICK = 80
+const CLICK = 110
 const SETTLE = 250
+/** Milliseconds from which a press is a hold. */
+const HOLD = 250
 const START = 300
 const REST = 1500
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
@@ -38,6 +39,7 @@ export function useRoll(box: RefObject<HTMLElement | null>, on: boolean) {
     let frame = 0
     let timer = 0
     let pressed = 0
+    let settle = SETTLE
 
     const stop = () => {
       cancelAnimationFrame(frame)
@@ -54,7 +56,7 @@ export function useRoll(box: RefObject<HTMLElement | null>, on: boolean) {
       last = now
       rolling = towards(rolling, true, passed / SETTLE)
       const fast = now < fastUntil
-      rush = towards(rush, fast, passed / (fast ? KICK : SETTLE))
+      rush = towards(rush, fast, passed / (fast ? KICK : settle))
       made = Math.min(made + ((SPEED * smooth(rolling) + (FAST - SPEED) * smooth(rush)) * passed) / 1000, room)
       if (made === room) return stop()
       content.style.transform = `translateY(${-made}px)`
@@ -78,12 +80,14 @@ export function useRoll(box: RefObject<HTMLElement | null>, on: boolean) {
     }
     const onPress = (e: PointerEvent) => {
       if (e.button) return
-      pressed = performance.now()
+      pressed = e.timeStamp
       fastUntil = Infinity
       if (resting) go()
     }
-    const release = () => {
-      if (fastUntil === Infinity) fastUntil = pressed + CLICK
+    const release = (e: PointerEvent) => {
+      if (fastUntil !== Infinity) return
+      fastUntil = pressed + KICK
+      settle = e.timeStamp - pressed < HOLD ? CLICK : SETTLE
     }
 
     timer = setTimeout(go, START)
