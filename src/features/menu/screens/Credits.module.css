@@ -1,11 +1,13 @@
 .roll {
   position: absolute;
-  top: 180px;
+  top: 88px;
   bottom: 0;
   left: var(--x);
   display: flex;
   width: var(--w);
   isolation: isolate;
+  user-select: none;
+  cursor: pointer;
 }
 
 .roll::before {
@@ -14,14 +16,29 @@
   z-index: -1;
   inset: 0;
   background: linear-gradient(90deg, transparent, rgb(12 11 9 / 0.82) 24% 76%, transparent);
-  mask: linear-gradient(transparent, #000 220px);
+}
+
+.roll + header {
+  pointer-events: none;
+}
+
+.roll + header button {
+  pointer-events: auto;
+}
+
+.moving {
+  will-change: transform;
+}
+
+.roll ::-webkit-scrollbar {
+  display: none;
 }
 
 .title {
   display: grid;
   justify-items: center;
   gap: 28px;
-  padding: 130px 0 150px;
+  padding: 222px 0 150px;
   color: var(--amber);
 }
 
@@ -62,7 +79,7 @@
 }
 
 .players {
-  padding-top: 200px;
+  padding-top: 300px;
   font-size: 30px;
   text-align: center;
 }
@@ -89,6 +106,7 @@
 }
 
 .crowd img {
+  pointer-events: none;
   height: 86%;
   margin: 0 -34px;
 }
