@@ -19,6 +19,14 @@
   mask: linear-gradient(transparent, #000 220px);
 }
 
+.moving {
+  will-change: transform;
+}
+
+.roll ::-webkit-scrollbar {
+  display: none;
+}
+
 .title {
   display: grid;
   justify-items: center;
