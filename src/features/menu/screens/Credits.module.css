@@ -1,50 +1,24 @@
-.group {
-  padding: 26px 36px 30px;
-}
-
-.group:not(:last-child) {
-  border-bottom: 1px solid var(--line);
-}
-
-.group h2 {
-  margin: 0 0 16px;
-  color: var(--amber);
-  font-size: 24px;
-  font-weight: 500;
-}
-
-.group ul {
+.people {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px 24px;
+  align-content: space-evenly;
+  gap: 24px;
+  min-height: 100%;
   margin: 0;
-  padding: 0;
+  padding: 32px 36px;
   list-style: none;
 }
 
-.group b {
+.people b {
   display: block;
-  font-size: 25px;
+  font-size: 27px;
   font-weight: 500;
   line-height: 1.2;
 }
 
-.group small {
+.people small {
   color: var(--soft);
   font-size: 21px;
-}
-
-.team ul {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.team b {
-  font-size: 38px;
-  font-weight: 600;
-}
-
-.team small {
-  font-size: 24px;
 }
 
 .side {

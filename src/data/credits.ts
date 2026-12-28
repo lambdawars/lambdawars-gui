@@ -1,50 +1,34 @@
-export type Credited = { name: string; role?: string }
-
-export const credits: { title: string; people: Credited[] }[] = [
-  {
-    title: 'Team',
-    people: [
-      { name: 'Sandern', role: 'Programming, level design' },
-      { name: 'Arietta/JJ', role: 'Level design' },
-      { name: 'ProgSys', role: 'Models, HUD, particle effects' },
-      { name: 'Sbeast64', role: 'Music, sounds' },
-      { name: 'Mr. Darkness', role: 'Level design, particle effects' },
-      { name: 'YIA/BarraBarraTiger', role: 'Music' },
-      { name: 'Carbongo', role: 'Website, design' },
-      { name: 'Wesley van Velsen', role: 'Management, community' },
-    ],
-  },
-  {
-    title: 'Contributors',
-    people: [
-      { name: 'ChromeAngel', role: 'Models' },
-      { name: 'Lt_Commander', role: 'Textures' },
-      { name: 'Sergeant Toni', role: 'Sounds' },
-      { name: 'AntiViper', role: 'Level design' },
-      { name: 'Nqss[RUS]', role: 'Level design' },
-      { name: 'BiotecVirus', role: 'Art' },
-      { name: 'Garrador', role: 'Art, HUD' },
-      { name: 'Steve', role: 'Model conversion' },
-      { name: 'Neyus', role: 'Main menu music' },
-      { name: 'HevCrab', role: 'Balance' },
-      { name: 'Revvylo', role: 'Loading background' },
-      { name: 'Ennui', role: 'Management, website' },
-      { name: 'Pandango', role: 'Level design' },
-      { name: 'Natural Born Keeper', role: 'Swarm Keeper’s heart' },
-    ],
-  },
-  {
-    title: 'Translators',
-    people: [
-      { name: 'ProgSys', role: 'German' },
-      { name: 'HevCrab', role: 'Russian' },
-      { name: 'JLMCYT', role: 'Spanish' },
-    ],
-  },
-  {
-    title: 'Beta testers',
-    people: ['Dave', 'Fromagon', 'Discrate', 'Sao', 'HellSpawn', 'Omi', 'Warbrand', 'Masked Death'].map(name => ({ name })),
-  },
+/** Everyone is equal here: one list, by name. */
+export const credits = [
+  { name: 'AntiViper', did: 'Level design' },
+  { name: 'Arietta/JJ', did: 'Level design' },
+  { name: 'BiotecVirus', did: 'Art' },
+  { name: 'Carbongo', did: 'Website, design' },
+  { name: 'ChromeAngel', did: 'Models' },
+  { name: 'Dave', did: 'Testing' },
+  { name: 'Discrate', did: 'Testing' },
+  { name: 'Ennui', did: 'Management, website' },
+  { name: 'Fromagon', did: 'Testing' },
+  { name: 'Garrador', did: 'Art, HUD' },
+  { name: 'HellSpawn', did: 'Testing' },
+  { name: 'HevCrab', did: 'Balance, Russian translation' },
+  { name: 'JLMCYT', did: 'Spanish translation' },
+  { name: 'Lt_Commander', did: 'Textures' },
+  { name: 'Masked Death', did: 'Testing' },
+  { name: 'Mr. Darkness', did: 'Level design, effects' },
+  { name: 'Natural Born Keeper', did: 'Swarm Keeper’s heart' },
+  { name: 'Neyus', did: 'Main menu music' },
+  { name: 'Nqss[RUS]', did: 'Level design' },
+  { name: 'Omi', did: 'Testing' },
+  { name: 'Pandango', did: 'Level design' },
+  { name: 'ProgSys', did: 'Models, HUD, effects, German translation' },
+  { name: 'Revvylo', did: 'Loading background' },
+  { name: 'Sandern', did: 'Programming, level design' },
+  { name: 'Sao', did: 'Testing' },
+  { name: 'Sbeast64', did: 'Music, sounds' },
+  { name: 'Sergeant Toni', did: 'Sounds' },
+  { name: 'Steve', did: 'Model conversion' },
+  { name: 'Warbrand', did: 'Testing' },
+  { name: 'Wesley van Velsen', did: 'Management, community' },
+  { name: 'YIA/BarraBarraTiger', did: 'Music' },
 ]
-
-export const everyone = new Set(credits.flatMap(g => g.people.map(p => p.name))).size

@@ -1,4 +1,4 @@
-import { credits, everyone } from '../../../data/credits'
+import { credits } from '../../../data/credits'
 import { cx } from '../../../lib/cx'
 import { Head } from '../Head'
 import { Scroll } from '../kit'
@@ -14,18 +14,13 @@ export function Credits() {
       <Head title="Credits" parent="home" />
       <section className={p.main}>
         <Scroll>
-          {credits.map(({ title, people }, i) => (
-            <div key={title} className={cx(s.group, !i && s.team)}>
-              <h2>{title}</h2>
-              <ul>
-                {people.map(({ name, role }) => (
-                  <li key={name}>
-                    <b>{name}</b> {role && <small>{role}</small>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <ul className={s.people}>
+            {credits.map(({ name, did }) => (
+              <li key={name}>
+                <b>{name}</b> <small>{did}</small>
+              </li>
+            ))}
+          </ul>
         </Scroll>
       </section>
       <aside className={cx(p.side, s.side)}>
@@ -34,7 +29,7 @@ export function Credits() {
           <img key={unit} src={figure(unit)} alt="" className={s.figure} />
         ))}
         <p>
-          <b>{everyone} people</b> made Lambda Wars. Thank you all.
+          <b>{credits.length} people</b> made Lambda Wars. Thank you all.
         </p>
       </aside>
     </>
