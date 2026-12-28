@@ -2,7 +2,7 @@ import { Bot, Skull } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Avatar } from '../../../components/ui/Avatar'
 import { FactionEmblem } from '../../../components/ui/FactionEmblem'
-import { colourHex, mapById, modeById } from '../../../data/game'
+import { colourHex, mapById, modeById, setupLabel } from '../../../data/game'
 import { bestOf, creditsOf, hasZones, matesOf, type Credit } from '../../../data/awards'
 import { matchById, type Match, type MatchPlayer } from '../../../data/matches'
 import { recordingById } from '../../../data/recordings'
@@ -41,13 +41,12 @@ export function Results({ arg }: { arg: string }) {
   const verdict = who ? `${who} ${seen.won ? 'won' : 'lost'}` : seen.won ? 'Victory' : 'Defeat'
   const wide = view === 'lineup'
   const best = units.find(u => u.id === seen.built[0]?.unit)
-  const setup = match.setup === 'FFA' ? (modeById(match.mode).teams ? 'Everyone alone' : 'Together') : match.setup
 
   return (
     <>
       <Head title={<h1 className={cx(s.verdict, seen.won && s.won)}>{verdict}</h1>} onBack={leave}>
         <p className={s.meta}>
-          {modeById(match.mode).name} · {setup} · {mapById(match.map).name} · {match.minutes} min · {when(match.date)}
+          {modeById(match.mode).name} · {setupLabel(match)} · {mapById(match.map).name} · {match.minutes} min · {when(match.date)}
         </p>
       </Head>
 

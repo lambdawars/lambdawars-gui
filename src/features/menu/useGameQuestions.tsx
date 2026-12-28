@@ -1,12 +1,11 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { toast } from '../../components/ui/toast'
 import { startLobby } from '../../data/session'
 import { usePageActive } from '../../hooks/usePageActive'
 import { playSound, startPulse } from '../../lib/sounds'
 import { game, leavesOthers, others, useGame } from '../lobby/current'
 import { useRunning, waitsForYou } from '../lobby/useRunning'
 import { Ask } from './Ask'
-import { NextHost, type Someone } from './NextHost'
+import { NextHost } from './NextHost'
 import { before, setGate, visit } from './open'
 
 type Next = { go: string; then: () => void }
@@ -79,8 +78,7 @@ export function useGameQuestions(route: string) {
   }, [])
 
   const lobby = current?.lobby
-  const leave = (heir?: Someone) => {
-    if (heir) toast(`${heir.name} is now the host`, { text: `You left ${lobby!.name}.` })
+  const leave = () => {
     next!.then()
     close()
   }
@@ -103,7 +101,7 @@ export function useGameQuestions(route: string) {
     (leavesOthers(lobby) ? (
       <NextHost people={others(lobby)} go={next.go} onLeave={leave} onClose={close} />
     ) : (
-      <Ask title={`Leave ${lobby.offline ? 'your game' : lobby.name}?`} stay="Stay" go={next.go} onGo={() => leave()} onClose={close}>
+      <Ask title={`Leave ${lobby.offline ? 'your game' : lobby.name}?`} stay="Stay" go={next.go} onGo={leave} onClose={close}>
         You can be in one game at a time.
       </Ask>
     ))

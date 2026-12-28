@@ -210,3 +210,5 @@ export const modeById = (id: ModeId) => modes.find(m => m.id === id)!
 export const communityMaps: GameMap[] = []
 export const mapById = (id: string) => maps.find(m => m.id === id) ?? communityMaps.find(m => m.id === id) ?? maps[0]
 export const colourHex = (id: ColourId) => colours.find(c => c.id === id)!.hex
+
+export const setupLabel = ({ mode, setup }: { mode: ModeId; setup: string }) => (setup !== 'FFA' ? setup : modeById(mode).teams ? 'Free for all' : 'Together')

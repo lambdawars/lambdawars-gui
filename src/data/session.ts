@@ -1,7 +1,7 @@
 import type { Lobby } from '../features/lobby/model'
 import { resolveLobby } from './lobbies'
 import { missionById } from './missions'
-import { mapById, modeById } from './game'
+import { mapById, modeById, setupLabel } from './game'
 import { lobbyOf, recordingById } from './recordings'
 import * as art from './art'
 
@@ -30,7 +30,7 @@ export function sessionFor(arg: string): Session {
   const map = mapById(lobby.map)
   return {
     title: map.name,
-    detail: `${arg.startsWith('watch-') ? 'Watching · ' : ''}${modeById(lobby.mode).name} · ${lobby.setup === 'FFA' ? 'Free for all' : lobby.setup}`,
+    detail: `${arg.startsWith('watch-') ? 'Watching · ' : ''}${modeById(lobby.mode).name} · ${setupLabel(lobby)}`,
     image: map.image,
     lobby,
     online: !lobby.offline,
