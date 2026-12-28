@@ -1,8 +1,6 @@
 .list {
   position: absolute;
-  top: 180px;
-  bottom: var(--foot);
-  left: var(--x);
+  inset: 0 auto 0 0;
   display: flex;
   flex-direction: column;
   width: 426px;
@@ -58,12 +56,13 @@
   height: 72px;
 }
 
+.more + .more {
+  border-top: 1px solid var(--line);
+}
+
 .brief {
   position: absolute;
-  top: 180px;
-  right: var(--x);
-  bottom: var(--foot);
-  left: calc(var(--x) + 446px);
+  inset: 0 0 0 446px;
   overflow: hidden;
   animation: show 0.3s ease-out;
 }

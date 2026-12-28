@@ -121,7 +121,7 @@ function Nothing({ query, list, onClear }: { query: string; list: List; onClear:
 }
 
 function Chosen({ item: i, added }: { item: WorkshopItem; added: boolean }) {
-  const play = open(i.kind === 'mission' ? `mission/${i.map.id}` : `lobby/host-annihilation@${i.map.id}`)
+  const play = open(i.kind === 'mission' ? `play/campaign/${i.map.id}` : `lobby/host-annihilation@${i.map.id}`)
   return (
     <aside className={p.side}>
       <div className={s.top}>

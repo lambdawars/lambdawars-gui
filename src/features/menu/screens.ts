@@ -1,11 +1,11 @@
 import type { ComponentType } from 'react'
 import { Browse } from './screens/Browse'
+import { Credits } from './screens/Credits'
 import { Factions } from './screens/Factions'
 import { Game } from './screens/Game'
 import { Loading } from './screens/Loading'
 import { Lobby } from './screens/Lobby'
 import { MainMenu } from './screens/MainMenu'
-import { Mission } from './screens/Mission'
 import { News } from './screens/News'
 import { Play } from './screens/Play'
 import { Profile } from './screens/Profile'
@@ -36,12 +36,12 @@ export const screens: Entry[] = [
   { route: 'factions', Screen: Factions, section: 'factions', parent: 'home' },
   { route: 'watch', Screen: Watch, section: 'watch', parent: 'home' },
   { route: 'events', Screen: News, parent: 'home' },
+  { route: 'credits', Screen: Credits, parent: 'home' },
   { route: 'workshop', Screen: Workshop, section: 'workshop', parent: 'home', keyed: true },
   { route: 'settings', Screen: Settings, section: 'settings', parent: 'home' },
   { route: 'browse', Screen: Browse, section: 'play', parent: 'play' },
   { route: 'lobby', Screen: Lobby, section: 'play', parent: 'play', keyed: true },
-  { route: 'mission', Screen: Mission, section: 'play', parent: 'play' },
-  { route: 'saves', Screen: Saves, section: 'play', parent: 'play' },
+  { route: 'saves', Screen: Saves, section: 'play', parent: 'play/campaign' },
   { route: 'units', Screen: Units, section: 'factions', parent: 'factions' },
   { route: 'publish', Screen: Publish, section: 'workshop', parent: 'workshop', keyed: true },
   { route: 'profile', Screen: Profile, parent: 'home', keyed: true },

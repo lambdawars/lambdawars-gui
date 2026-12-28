@@ -1,0 +1,100 @@
+.group {
+  padding: 26px 36px 30px;
+}
+
+.group:not(:last-child) {
+  border-bottom: 1px solid var(--line);
+}
+
+.group h2 {
+  margin: 0 0 16px;
+  color: var(--amber);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.group ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group b {
+  display: block;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.group small {
+  color: var(--soft);
+  font-size: 21px;
+}
+
+.team ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.team b {
+  font-size: 38px;
+  font-weight: 600;
+}
+
+.team small {
+  font-size: 24px;
+}
+
+.side {
+  overflow: hidden;
+}
+
+.side::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, rgb(12 11 9 / 0.94) 80%);
+}
+
+.scene {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.figure {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  height: 72%;
+  translate: -50%;
+}
+
+.scene + .figure {
+  left: 22%;
+  height: 64%;
+}
+
+.figure:last-of-type {
+  left: 78%;
+  height: 64%;
+}
+
+.side p {
+  position: relative;
+  z-index: 1;
+  margin: auto 0 0;
+  padding: 32px;
+  font-size: 26px;
+  line-height: 1.35;
+}
+
+.side p b {
+  display: block;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.15;
+}

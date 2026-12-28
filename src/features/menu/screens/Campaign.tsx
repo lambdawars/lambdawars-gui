@@ -1,16 +1,16 @@
-import { Check, Circle, Puzzle } from 'lucide-react'
+import { Check, Circle, Puzzle, Save } from 'lucide-react'
 import { useState } from 'react'
 import { difficulties, type Difficulty } from '../../../data/game'
 import { communityMission, missionById, missions, type Mission as Story } from '../../../data/missions'
+import { saves } from '../../../data/saves'
 import { cx } from '../../../lib/cx'
 import { useWorkshop } from '../../workshop/store'
 import { Act, Plain } from '../controls'
-import { Head } from '../Head'
 import { Choice, Scroll } from '../kit'
 import { open, visit } from '../open'
 import { modeUnit, scene } from '../pictures'
 import { missionUnits } from '../places'
-import s from './Mission.module.css'
+import s from './Campaign.module.css'
 
 const feel: Record<Difficulty, string> = {
   easy: 'Relaxed. Enemies hit softer and you start with more.',
@@ -18,14 +18,17 @@ const feel: Record<Difficulty, string> = {
   hard: 'Tough. Enemies are quicker and hit harder.',
 }
 
-export function Mission({ arg }: { arg: string }) {
+/** Any number of missions beside the picked one, which stays while the tab slides away. */
+export function Campaign({ picked = '' }: { picked?: string }) {
+  const [kept, setKept] = useState(picked)
+  if (picked && picked !== kept) setKept(picked)
   const { items, added } = useWorkshop()
   const community = items.filter(i => i.kind === 'mission' && added.has(i.id)).map(communityMission)
-  const mission = missionById(arg)
+  const mission = missionById(kept)
   const listed = [...missions, ...community].some(m => m.id === mission.id) ? community : [...community, mission]
 
   const pick = (m: Story, note: string) => (
-    <button key={m.id} type="button" className={cx(m.id === mission.id && s.picked)} onClick={() => visit(`mission/${m.id}`, { replace: true })}>
+    <button key={m.id} type="button" className={cx(m.id === mission.id && s.picked)} onClick={() => visit(`play/campaign/${m.id}`, { replace: true })}>
       <img src={m.image} alt="" />
       <span>
         {m.name} <small>{note}</small>
@@ -35,13 +38,13 @@ export function Mission({ arg }: { arg: string }) {
 
   return (
     <>
-      <Head title="Campaign" parent="play" />
       <nav className={s.list}>
         <Scroll>
           {missions.map((m, i) => pick(m, m.progress ? `${m.progress.done} of ${m.progress.total} goals done` : `Mission ${i + 1}`))}
           {listed.length > 0 && <h2>Made by players</h2>}
           {listed.map(m => pick(m, `by ${m.author}`))}
         </Scroll>
+        <Plain label={`Saved games (${saves.length})`} icon={Save} className={s.more} onClick={open('saves')} />
         <Plain label="Find more missions" icon={Puzzle} className={s.more} onClick={open('workshop/missions')} />
       </nav>
       <Brief key={mission.id} mission={mission} />
