@@ -9,7 +9,6 @@ const crowd = ['rebel-engineer', 'combine-ar2', 'rebel-ar2', 'vortigaunt', 'rebe
 export function Credits() {
   return (
     <>
-      <Head title="Credits" parent="home" />
       <section className={s.roll}>
         <Scroll rolls>
           <div className={s.moving}>
@@ -38,6 +37,7 @@ export function Credits() {
           </div>
         </Scroll>
       </section>
+      <Head title="Credits" parent="home" />
     </>
   )
 }
