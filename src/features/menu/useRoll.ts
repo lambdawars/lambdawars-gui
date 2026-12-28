@@ -3,10 +3,11 @@ import { usePageActive } from '../../hooks/usePageActive'
 
 const SPEED = 55
 const FAST = 600
-/** Shorter presses are clicks and change nothing. */
-const HOLD = 120
-/** Milliseconds to get up to speed or back. */
-const RAMP = 250
+/** Milliseconds a click stays fast. */
+const CLICK = 250
+/** Milliseconds to get up to speed when pressed, and to settle otherwise. */
+const KICK = 80
+const SETTLE = 250
 const START = 300
 const REST = 1500
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
@@ -16,7 +17,7 @@ const smooth = (x: number) => x * x * (3 - 2 * x)
 const towards = (x: number, up: boolean, step: number) => Math.min(1, Math.max(0, x + (up ? step : -step)))
 
 /**
- * Moves the box's only child slowly to the end, faster while held; gives way when the player scrolls and goes on once they have let go.
+ * Moves the box's only child slowly to the end, a bit ahead on a click and fast while held; gives way when the player scrolls and goes on once they have let go.
  * It moves the child because scrolling goes in whole pixels, which jitters at this speed; the way made becomes scrolling when it rests.
  */
 export function useRoll(box: RefObject<HTMLElement | null>, on: boolean) {
@@ -31,18 +32,17 @@ export function useRoll(box: RefObject<HTMLElement | null>, on: boolean) {
     /** How far along the way to rolling and to rolling fast, 0 to 1. */
     let rolling = 0
     let rush = 0
-    let held = false
+    let fastUntil = 0
     let resting = true
     let last: number | undefined
     let frame = 0
     let timer = 0
-    let press = 0
+    let pressed = 0
 
     const stop = () => {
       cancelAnimationFrame(frame)
       clearTimeout(timer)
-      clearTimeout(press)
-      held = false
+      fastUntil = 0
       resting = true
       if (!made) return
       content.style.transform = ''
@@ -52,8 +52,9 @@ export function useRoll(box: RefObject<HTMLElement | null>, on: boolean) {
     const roll = (now: number) => {
       const passed = Math.min(now - (last ?? now), 50)
       last = now
-      rolling = towards(rolling, true, passed / RAMP)
-      rush = towards(rush, held, passed / RAMP)
+      rolling = towards(rolling, true, passed / SETTLE)
+      const fast = now < fastUntil
+      rush = towards(rush, fast, passed / (fast ? KICK : SETTLE))
       made = Math.min(made + ((SPEED * smooth(rolling) + (FAST - SPEED) * smooth(rush)) * passed) / 1000, room)
       if (made === room) return stop()
       content.style.transform = `translateY(${-made}px)`
@@ -77,14 +78,12 @@ export function useRoll(box: RefObject<HTMLElement | null>, on: boolean) {
     }
     const onPress = (e: PointerEvent) => {
       if (e.button) return
-      press = setTimeout(() => {
-        held = true
-        if (resting) go()
-      }, HOLD)
+      pressed = performance.now()
+      fastUntil = Infinity
+      if (resting) go()
     }
     const release = () => {
-      clearTimeout(press)
-      held = false
+      if (fastUntil === Infinity) fastUntil = pressed + CLICK
     }
 
     timer = setTimeout(go, START)
