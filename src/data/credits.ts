@@ -5,7 +5,7 @@ export const credits = [
   { name: 'Arietta/JJ (minkyan)', did: 'Programming, level design, balance' },
   { name: 'Lazy (Cthutq295)', did: 'Programming, level design, balance' },
   { name: 'DrMad', did: 'Testing, French translation' },
-  { name: 'Georgii Antipin (Carbongo)', did: 'Interface design, art' },
+  { name: 'Georgii Antipin (carbongo)', did: 'Interface design, art' },
   { name: 'Luuk Knippenberg (Pandango)', did: 'Programming, interface, level design' },
   { name: 'dooeex', did: 'Programming, Ukrainian translation' },
   { name: 'PasaOpasen', did: 'Programming' },
