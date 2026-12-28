@@ -307,7 +307,7 @@ function Rules({ lobby }: Part) {
       </Option>
       {mode.teams && (
         <Option title="Teams">
-          <Choice options={map.setups.map(id => ({ id, label: id === 'FFA' ? 'Alone' : id }))} value={lobby.setup} onChange={setup => game.dispatch({ type: 'setup', setup })} />
+          <Choice options={map.setups.map(id => ({ id, label: id }))} value={lobby.setup} onChange={setup => game.dispatch({ type: 'setup', setup })} />
         </Option>
       )}
       {!lobby.offline && (

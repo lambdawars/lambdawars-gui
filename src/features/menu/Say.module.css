@@ -36,10 +36,6 @@
   color: var(--soft);
 }
 
-.say > button:last-of-type {
-  color: inherit;
-}
-
 .say > button:hover,
 .say > button.picking {
   color: var(--amber);

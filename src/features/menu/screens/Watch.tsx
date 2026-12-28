@@ -1,7 +1,7 @@
 import { Eye, ThumbsUp } from 'lucide-react'
 import { Fragment, useReducer, useState } from 'react'
 import { FactionEmblem } from '../../../components/ui/FactionEmblem'
-import { colourHex, mapById, modeById, type ModeId } from '../../../data/game'
+import { colourHex, mapById, modeById, setupLabel, type ModeId } from '../../../data/game'
 import { friendNames } from '../../../data/lobbies'
 import type { Match, MatchPlayer } from '../../../data/matches'
 import { likesOf, lobbyOf, outcome, recordings, sidesOf } from '../../../data/recordings'
@@ -111,7 +111,7 @@ export function Watch({ arg }: { arg: string }) {
                   <span>
                     {modeById(m.mode).name}{' '}
                     <small>
-                      {m.setup === 'FFA' ? 'Together' : m.setup} · {m.minutes} min
+                      {setupLabel(m)} · {m.minutes} min
                     </small>
                   </span>
                   <span />

@@ -2,7 +2,7 @@ import { ExternalLink, Film } from 'lucide-react'
 import { useState } from 'react'
 import { Avatar } from '../../../components/ui/Avatar'
 import { FactionEmblem } from '../../../components/ui/FactionEmblem'
-import { mapById, modeById } from '../../../data/game'
+import { mapById, modeById, setupLabel } from '../../../data/game'
 import { player } from '../../../data/mock'
 import { profileOf } from '../../../data/profiles'
 import { when } from '../../../data/saves'
@@ -83,7 +83,7 @@ export function Profile({ arg }: { arg: string }) {
                   <span>
                     {modeById(m.mode).name}{' '}
                     <small>
-                      {m.setup === 'FFA' ? (modeById(m.mode).teams ? 'Everyone alone' : 'Together') : m.setup} · {m.minutes} min
+                      {setupLabel(m)} · {m.minutes} min
                     </small>
                   </span>
                   <b className={cx(x.won && s.won)}>{x.won ? 'Victory' : 'Defeat'}</b>
