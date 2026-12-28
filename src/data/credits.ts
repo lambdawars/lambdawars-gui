@@ -17,7 +17,7 @@ export const credits = [
   { name: 'Zack90-oss', did: 'Programming' },
   { name: 'ProgSys', did: 'Models, HUD, effects, level design, German translation' },
   { name: 'Sbeast64', did: 'Music, sounds' },
-  { name: 'YIA / BarraBarraTiger', did: 'Music' },
+  { name: 'YIA/BarraBarraTiger', did: 'Music' },
   { name: 'Wesley van Velsen', did: 'Management, community' },
   { name: 'Jouster500', did: 'Programming' },
   { name: 'TrinityVincent', did: 'Models and textures' },
